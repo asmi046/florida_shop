@@ -32,7 +32,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('moysklad:update-products')->hourlyAt(35);
         $schedule->command('moysklad:update-products-from-techplans')->hourlyAt(35);
 
-        $schedule->command('moysklad:update-prices-from-techplans')->everyTwelveHours();
+        // $schedule->command('moysklad:update-prices-from-techplans')->everyTwelveHours();
     }
 
     /**
