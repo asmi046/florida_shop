@@ -5,7 +5,7 @@
         <div class="swiper">
             <div class="swiper-wrapper">
                 <!-- Slide 1 -->
-                <div class="swiper-slide swiper-slide-moms">
+                {{-- <div class="swiper-slide swiper-slide-moms">
                     <div class="slide-background slide-background-moms"
                         style="background-image: url('{{ asset('img/mams_dey.webp') }}')">
                     </div>
@@ -15,7 +15,7 @@
                             alt="Открыт предзаказ на букеты ко дню матери" />
                         <a href="/catalog/mooms_day" class="slide-button">Заказать букет</a>
                     </div>
-                </div>
+                </div> --}}
 
                 <div class="swiper-slide">
                     <div class="slide-background" style="background-image: url('{{ asset('img/banner_new.webp') }}')">
