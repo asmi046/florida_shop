@@ -18,9 +18,18 @@
 
     <x-headers.header-inner :h1="$cat_info->title"></x-headers.header-inner>
 
-    <section class="category">
+    <section id="catalog_section">
         <div class="_wrapper">
-            @include('partials.product-list')
+
+            <div class="sitebar">
+                <x-tovar-filter></x-tovar-filter>
+            </div>
+            <div class="tovars_blk">
+
+                @include('partials.product-list')
+
+            </div>
+
         </div>
     </section>
 
