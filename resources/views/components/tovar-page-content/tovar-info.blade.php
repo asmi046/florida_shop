@@ -25,11 +25,7 @@
 
 <div class="btn_in_page_wrap">
 
-    @if ($product->skladCount <= 0)
-        <a href="#showModalNal" class="button card_to_bascet_btn">Уточнить наличие</a>
-    @else
-        <to-bascet-btn-page sku="{{ $product['sku'] }}" :bascet="'/bascet'"></to-bascet-btn-page>
-    @endif
+    <to-bascet-btn-page sku="{{ $product['sku'] }}" :bascet="'/bascet'"></to-bascet-btn-page>
 
     <div class="quik_pricing_btn_wpap">
         <a href="https://max.ru/u/f9LHodD0cOJWI1JquUJRpE7xfGtMgxS_TDlt1s0JUfLDqjj7fLt0ZYHiRgE" target="_blank"
@@ -85,9 +81,17 @@
     </div>
 @endif
 
-<div class="ahtung">
-    <h2>Внимание <span>🛈</span></h2>
-    <p>
-        Упаковка букета может быть изменена, при этом стилистика и цветовая гамма останутся неизменными.
-    </p>
-</div>
+@if ($product->skladCount <= 0)
+    <div class="ahtung">
+        <h2>Внимание <span>🛈</span></h2>
+        <p>
+            Упаковка букета может быть изменена, при этом стилистика и цветовая гамма останутся неизменными.
+        </p>
+    </div>
+@else
+    <div class="ahtung">
+        <p>
+            Товар полностью готов к отправке или самовывозу.
+        </p>
+    </div>
+@endif

@@ -103,6 +103,8 @@ export default {
 
     mounted() {
         window.addEventListener('hashchange', this.openWin)
+        // Если страница загрузилась сразу с хэшем модалки — открываем её
+        this.openWin()
     }
 }
 </script>

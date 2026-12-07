@@ -180,12 +180,19 @@ class CartController extends Controller
 
         event(new PayOrderConfirmed($order, $order_number));
 
+        // Если хотя бы один товар отсутствует на складе — оплату не регистрируем,
+        // пользователь сразу попадает на благодарственную страницу
+        $skus = collect($request->tovars)->pluck('tovar_data.sku')->filter()->all();
+        $hasOutOfStock = Product::whereIn('sku', $skus)->where('skladCount', '<=', 0)->exists();
+
         $resPay = null;
         try {
-            $resPay = $pay->registerOrder($order, $request->input('tovars'));
+            if (! $hasOutOfStock) {
+                $resPay = $pay->registerOrder($order, $request->input('tovars'));
 
-            if (! empty($resPay) && isset($resPay['id'])) {
-                Order::update_order_pay_id($order->id, $resPay['id']);
+                if (! empty($resPay) && isset($resPay['id'])) {
+                    Order::update_order_pay_id($order->id, $resPay['id']);
+                }
             }
         } catch (\Exception $e) {
             Log::channel('pay')->error('Ошибка получения платежа: '.$e->getMessage());

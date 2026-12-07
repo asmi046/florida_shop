@@ -1,4 +1,7 @@
 
+// Текущий URL (без хэша), соответствующий показанной выдаче каталога
+let last_filter_url = location.pathname + location.search
+
 document.addEventListener("DOMContentLoaded", () => {
     let filter_mobile_panel = document.querySelector(".filter_mobile_panel ")
     let filter_wrapper = document.querySelector(".filter_wrapper")
@@ -101,8 +104,12 @@ document.addEventListener("DOMContentLoaded", () => {
         })
     }
 
-    // Кнопки «назад/вперёд» браузера
+    // Кнопки «назад/вперёд» браузера.
+    // Перезагружаем страницу только если изменились путь или query-параметры:
+    // смена одного хэша (#showModalNal_..., #ocbuy_...) тоже вызывает popstate,
+    // и без проверки модальные окна «мигали» бы перезагрузкой страницы.
     window.addEventListener("popstate", function () {
+        if (location.pathname + location.search === last_filter_url) return
         location.reload()
     })
 })
@@ -156,6 +163,7 @@ async function applyFilter(form, url = null) {
         }
 
         history.pushState(null, "", url)
+        last_filter_url = location.pathname + location.search
     } catch (err) {
         location.href = url
     }

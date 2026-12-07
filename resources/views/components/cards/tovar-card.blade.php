@@ -4,6 +4,10 @@
         'has-second' => $tovar->product_images && count($tovar->product_images) > 0,
     ])>
         <div class="t_label_wrapper">
+            @if ($tovar['skladCount'] > 0)
+                <div class="t_label no_change">без замен</div>
+            @endif
+
             @if ($tovar['old_price'])
                 <div class="t_label sale">распродажа</div>
             @endif
@@ -42,10 +46,6 @@
             @endif
         </div>
 
-        @if ($tovar->skladCount <= 0)
-            <a href="#showModalNal_{{ $tovar['sku'] }}" class="button price_button">Хочу такой же</a>
-        @else
-            <to-bascet-btn-page sku="{{ $tovar['sku'] }}" :bascet="'/bascet'"></to-bascet-btn-page>
-        @endif
+        <to-bascet-btn-page sku="{{ $tovar['sku'] }}" :bascet="'/bascet'"></to-bascet-btn-page>
     </div>
 </div>
