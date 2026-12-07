@@ -339,6 +339,19 @@
     font-weight: bold;
 }
 
+.ahtung .info_icon {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    color: $main-color;
+}
+
+.ahtung_ready p {
+    border-color: #2ecc71;
+    background-color: rgba(46, 204, 113, 0.08);
+    border-radius: 5px;
+}
+
 .param_blk {
     display: flex;
     justify-content: start;

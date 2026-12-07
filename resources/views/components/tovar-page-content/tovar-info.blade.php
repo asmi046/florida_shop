@@ -36,6 +36,24 @@
 
 <x-tovar-page-content.warranty-banner />
 
+@if ($product->skladCount <= 0)
+    <div class="ahtung">
+        <h2>Внимание
+            <svg class="sprite_icon info_icon"><use xlink:href="#info_i"></use></svg>
+        </h2>
+        <p>
+            Упаковка букета может быть изменена, при этом стилистика и цветовая гамма останутся неизменными.
+        </p>
+    </div>
+@else
+    <div class="ahtung ahtung_ready">
+        <h2>✨ Без замен</h2>
+        <p>
+            Товар полностью готов к отправке или самовывозу.
+        </p>
+    </div>
+@endif
+
 <div class="pay_sens">
     <span>Принимаем к оплате:</span>
     <img src="{{ asset('img/icons/pay_sp.svg') }}" alt="">
@@ -78,20 +96,5 @@
         <div class="text_blk">
             {!! $product['description'] !!}
         </div>
-    </div>
-@endif
-
-@if ($product->skladCount <= 0)
-    <div class="ahtung">
-        <h2>Внимание <span>🛈</span></h2>
-        <p>
-            Упаковка букета может быть изменена, при этом стилистика и цветовая гамма останутся неизменными.
-        </p>
-    </div>
-@else
-    <div class="ahtung">
-        <p>
-            Товар полностью готов к отправке или самовывозу.
-        </p>
     </div>
 @endif
