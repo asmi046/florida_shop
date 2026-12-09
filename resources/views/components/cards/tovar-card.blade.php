@@ -4,9 +4,11 @@
         'has-second' => $tovar->product_images && count($tovar->product_images) > 0,
     ])>
         <div class="t_label_wrapper">
+            {{-- Временно убираем плашку «без замен» для эксперимента
             @if ($tovar['skladCount'] > 0)
                 <div class="t_label no_change">без замен</div>
             @endif
+            --}}
 
             @if ($tovar['old_price'])
                 <div class="t_label sale">распродажа</div>

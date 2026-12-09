@@ -36,6 +36,7 @@
 
 <x-tovar-page-content.warranty-banner />
 
+{{-- Временно убираем блоки наличия для эксперимента
 @if ($product->skladCount <= 0)
     <div class="ahtung">
         <h2>Внимание
@@ -53,6 +54,7 @@
         </p>
     </div>
 @endif
+--}}
 
 <div class="pay_sens">
     <span>Принимаем к оплате:</span>
