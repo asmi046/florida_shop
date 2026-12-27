@@ -2,17 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\BascetToMediaAction;
-use App\Actions\BascetToTextAction;
-use App\Actions\OneClickToTextAction;
-use App\Actions\TelegramSendAction;
-use App\Actions\TelegramSendMediaAction;
 use App\Events\PayOrderConfirmed;
 use App\Http\Requests\BascetForm;
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\Product;
-use App\Services\AmoApiSevice;
 use App\Services\YooKassaService;
 use App\Http\Middleware\CaptureUtmMiddleware;
 use Illuminate\Http\Request;
@@ -89,12 +83,7 @@ class CartController extends Controller
         return Cart::delete_tovar($product_id);
     }
 
-    public function send_oc(BascetForm $request,
-        BascetToMediaAction $to_media,
-        OneClickToTextAction $to_text,
-        TelegramSendAction $tgsender,
-        TelegramSendMediaAction $tg_media,
-        AmoApiSevice $amo)
+    public function send_oc(BascetForm $request)
     {
 
         $order = Order::create(array_merge([
@@ -125,13 +114,7 @@ class CartController extends Controller
         return ['rq' => $request->all(), 'order_id' => $order->id];
     }
 
-    public function send(BascetForm $request,
-        BascetToMediaAction $to_media,
-        BascetToTextAction $to_text,
-        TelegramSendAction $tgsender,
-        TelegramSendMediaAction $tg_media,
-        YooKassaService $pay,
-        AmoApiSevice $amo)
+    public function send(BascetForm $request, YooKassaService $pay)
     {
 
         $order = Order::create(array_merge([
@@ -204,7 +187,7 @@ class CartController extends Controller
 
     }
 
-    public function thencs(Request $request, YooKassaService $pay, TelegramSendAction $tgsender)
+    public function thencs(Request $request, YooKassaService $pay)
     {
         $orderId = $request->input('order_id');
         if (! empty($orderId)) {

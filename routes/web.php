@@ -21,7 +21,6 @@ use App\Http\Controllers\ReviewsController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SenderController;
 use App\Http\Controllers\SitemapController;
-use App\Http\Controllers\TestController;
 use App\Http\Controllers\TovarController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,8 +34,6 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::get('/test_api', [TestController::class, 'index'])->name('test_api');
 
 Route::get('/get_product_info/{id}', [TovarController::class, 'getPriductById'])->name('get_product_info');
 

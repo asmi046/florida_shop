@@ -22,12 +22,10 @@ export default defineConfig({
 
                 'resources/js/app.js',
                 'public/js/sliders.js',
-                'public/js/delivery_zone.js',
                 'public/js/filter.js',
                 'public/js/map.js',
                 'public/js/categories.js',
                 'public/js/catalog_menu.js',
-                'public/js/cart.js',
                 'public/js/favorites.js',
                 'public/js/mainsearch.js',
             ],

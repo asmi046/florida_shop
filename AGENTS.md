@@ -10,16 +10,16 @@ Laravel 12 (PHP ^8.2) + Vue 3 на фронтенде (сборка через V
 
 ## Структура кода
 
-- `app/Http/Controllers/` — контроллеры публичной части: каталог (`TovarController`, `CategoryController`, `SearchController`), корзина/заказ (`CartController`, `PayController`), блог (`BlogController`), отзывы, избранное, кабинет, sitemap, ленты (`FeedController`), тестовый контроллер.
+- `app/Http/Controllers/` — контроллеры публичной части: каталог (`TovarController`, `CategoryController`, `SearchController`), корзина/заказ (`CartController`, `PayController`), блог (`BlogController`), отзывы, избранное, кабинет, sitemap, ленты (`FeedController`).
 - `app/Models/` — Eloquent-модели (`Product`, `Order`, `OrderItem`, `Cart`, `Category`, `ProductOption` и т.д.), трейты в `app/Models/Concerns/` (например `HasProductOptions`).
 - `app/Filters/` — фильтры каталога по query-параметрам: базовый `QueryFilter` (whitelist-стиль: вызывается только метод, имя которого перечислено в списке разрешённых параметров) и `ProductFilter`, `ProductDimensions`.
 - `app/Actions/` — одноразовые действия: формирование текста/медиа заказа для Telegram, OneClick и т.п.
 - `app/Console/Commands/` — интеграция с МойСклад: `FetchMoySkladData`, `UpdateProductsFromMoySklad`, `UpdatePricesFromMoySkladTechPlans`, `MatchProductsWithMoySklad` и др.
 - `app/Orchid/Screens/` — экраны админки Orchid (блог, опции, пользователи, роли, теги продуктов).
 - `app/helpers/allHelpers.php` — глобальные хелперы, подключаются через `app/Providers/HelpersLoadProvider.php`.
-- `routes/` — `web.php` (основные маршруты), `pages.php` (простые статические страницы через `EasyPageController`), `platform.php` (маршруты Orchid), `api.php` (почти пусто, sanctum), `console.php`, `channels.php`.
+- `routes/` — `web.php` (основные маршруты), `pages.php` (простые статические страницы через `EasyPageController`), `platform.php` (маршруты Orchid), `api.php` (почти пусто, sanctum), `console.php`.
 - `resources/views/` — Blade-шаблоны (каталог, корзина, кабинет, блог и т.д.).
-- `resources/js/` — Vue 3 приложение: `app.js` создаёт Vue-приложение и регистрирует компоненты (корзина, отзывы, модальные окна, OneClickBuy и т.п.), используется Vuex и axios. Некоторые страницы используют «голый» JS из `public/js/` (sliders.js, filter.js, cart.js и др.), также собираемый Vite.
+- `resources/js/` — Vue 3 приложение: `app.js` создаёт Vue-приложение и регистрирует компоненты (корзина, отзывы, модальные окна, OneClickBuy и т.п.), используется Vuex и axios. Некоторые страницы используют «голый» JS из `public/js/` (sliders.js, filter.js и др.), также собираемый Vite.
 - `public/css/*.scss` и часть JS лежит прямо в `public/` — Vite собирает их как входные точки (см. `vite.config.js`).
 - `config/amo.php` — настройки amoCRM, включая ID полей UTM-меток.
 
@@ -72,4 +72,3 @@ Laravel 12 (PHP ^8.2) + Vue 3 на фронтенде (сборка через V
 ## Прочее
 
 - `promts/` — каталог с промтами, использовавшимися для генерации контента/страниц проекта; `promts.txt` — общий файл промтов.
-- `TestController` и маршрут `/test_api` — для отладки интеграций; перед продакшном проверяйте, что отладочное не утекает.
