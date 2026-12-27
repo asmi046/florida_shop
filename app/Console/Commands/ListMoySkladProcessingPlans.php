@@ -22,7 +22,7 @@ class ListMoySkladProcessingPlans extends Command
                             {--sync : Проставить products.processingPlanId по техкартам}
                             {--dry-run : При --sync только показать изменения без записи в БД}
                             {--overwrite : При --sync перезаписывать уже заполненный processingPlanId}
-                            {--export= : Выгрузить техкарты в JSON-файл (путь относительно корня проекта)}
+                            {--export= : Выгрузить техкарты в JSON-файл (путь относительно корня проекта или абсолютный, например storage/app/moysklad_processing_plans.json)}
                             {--export-details : Включить в выгрузку материалы, этапы и результат всех техкарт}
                             {--throttle=1100 : Пауза между запросами к API, мс (лимит МойСклад — 1 req/s)}
                             {--json : Вывести результат в JSON}';

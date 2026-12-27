@@ -145,8 +145,6 @@ class CartController extends Controller
             'user_id' => ($request->user()) ? $request->user()->id : 0,
         ], $this->collectUtm($request)));
 
-        // $order->orderProducts()->sync(array_column($request->input('tovars'), "product_id"));
-
         foreach ($request->tovars as $item) {
             $order->items()->create([
                 'title' => $item['tovar_data']['title'],

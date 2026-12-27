@@ -1,3 +1,6 @@
 *
 !public/
 !.gitignore
+!moysklad_assortment.json
+!moysklad_processing_plans.json
+!moysklad_stock.json

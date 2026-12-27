@@ -219,32 +219,6 @@ header .messendger_head_blk {
     font-size: 20px;
 }
 
-.favorites_head {
-    position: relative;
-    margin: auto;
-    padding-left: 50px;
-    display: none;
-}
-
-.favorites_head::before {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    border-radius: 50px;
-    background-color: var(--main-color);
-    font-size: 16px;
-    color: white;
-    line-height: 31px;
-    text-align: center;
-    left: 10px;
-    top: -7px;
-}
-
-.favorites_head:hover::before {
-    color: white;
-    background-color: var(--main-hover-color);
-}
-
 .bascet_head {
     border: 1px solid var(--main-color);
     border-radius: 16px;
@@ -547,59 +521,6 @@ header .messendger_head_blk {
 
 /*--------Слайдер скидок и акций----------*/
 
-.favorites:hover::before {
-    color: white;
-    background-color: var(--main-hover-color);
-}
-
-.favorites::before {
-    background-color: var(--main-blue-color);
-    color: white;
-    position: absolute;
-    width: 32px;
-    height: 32px;
-    right: 0;
-    border-radius: 40px;
-    text-align: center;
-    line-height: 32px;
-    font-size: 14px;
-}
-
-.favorites {
-    z-index: 111;
-    display: block;
-}
-
-.favorites.active,
-.tovar_card_new.in-favorites .like,
-.tovar_card_new .like:hover {
-    background-image: url(../img/icons/favorites_hover.svg);
-}
-
-.empty_favorites {
-    width: 300px;
-    margin: 250px auto 0;
-    position: relative;
-    text-align: center;
-    display: none;
-}
-
-.empty_favorites:before {
-    content: "";
-    width: 200px;
-    height: 200px;
-    background-image: url(../img/icons/favorites_hover.svg);
-    background-size: contain;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: -220px;
-    left: calc(50% - 100px);
-}
-
-.favorites-page .tovar_card_new:not(.in-favorites) {
-    display: none;
-}
-
 .share {
     color: $main_color;
     z-index: 111;
@@ -618,10 +539,6 @@ header .messendger_head_blk {
     }
 }
 
-.favorites.all_control {
-    position: relative;
-    top: -30px;
-}
 
 /*--------Слайдер скидок и акций end----------*/
 
@@ -1402,15 +1319,6 @@ textarea {
         top: -3px;
     }
 
-    .favorites_head span {
-        display: none;
-    }
-
-    .favorites_head::before {
-        top: calc(50% - 15px);
-        left: calc(50% - 15px);
-    }
-
     .catalog_btn {
         font-size: 18px;
         padding: 14px 25px 14px 66px;
@@ -1592,7 +1500,6 @@ textarea {
     }
 
     .bascet_head,
-    .favorites_head,
     .catalog_btn {
         display: none;
     }

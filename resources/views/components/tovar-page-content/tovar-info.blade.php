@@ -19,7 +19,6 @@
             class="all_control share">
             <svg class="sprite_icon share_icon"><use xlink:href="#share"></use></svg>
         </a>
-        {{-- <a href="#" class="all_control favorites to_favorites pi florida_like" data-prodid="{{$product['sku']}}"></a> --}}
     </div>
 </div>
 

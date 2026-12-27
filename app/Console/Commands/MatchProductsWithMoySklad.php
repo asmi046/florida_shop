@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 class MatchProductsWithMoySklad extends Command
 {
     protected $signature = 'moysklad:match-products
-                            {--file=public/moysklad_assortment.json : Путь к JSON-файлу ассортимента}
+                            {--file=storage/app/moysklad_assortment.json : Путь к JSON-файлу ассортимента}
                             {--threshold=0.80 : Минимальный порог совпадения для авто-связывания}
                             {--dry-run : Только показать результат без записи в БД}
                             {--overwrite : Обновлять даже уже заполненные code/externalCode}

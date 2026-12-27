@@ -23,7 +23,7 @@
                     <h2>Заказ# {{$elem['id']}}</h2>
                     <span class="zak_data">Оформлен: {{date("d.m.Y H:i:s", strtotime($elem['created_at']))}}</span>
                     <div class="tovat_in_zak_wrapper">
-                        @foreach ($elem['orderProducts'] as $order_tovar)
+                        @foreach ($elem['items'] as $order_tovar)
                             <a href="{{route('tovar', $order_tovar['slug'])}}" class="tovat_in_zak_blk">
                                 @if ($order_tovar['img'] =="")
                                     <img src="{{asset('img/noPhoto.jpg')}}" alt="{{$order_tovar['title']}}">

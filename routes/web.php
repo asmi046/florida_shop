@@ -8,7 +8,6 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CelebrationController;
 use App\Http\Controllers\ContactsController;
-use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\HitController;
 use App\Http\Controllers\IndexController;
@@ -72,12 +71,6 @@ Route::delete('/bascet/clear', [CartController::class, 'clear'])->name('bascet_c
 Route::delete('/bascet/delete', [CartController::class, 'delete'])->name('bascet_delete');
 Route::post('/bascet/send', [CartController::class, 'send'])->name('bascet_send');
 Route::post('/bascet/ocsend', [CartController::class, 'send_oc'])->name('bascet_oc_send');
-
-Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites');
-Route::get('/favorites/get', [FavoriteController::class, 'get_all'])->name('favorites_get');
-Route::post('/favorites/add', [FavoriteController::class, 'add'])->name('favorites_add');
-Route::delete('/favorites/delete', [FavoriteController::class, 'delete'])->name('favorites_delete');
-Route::delete('/favorites/clear', [FavoriteController::class, 'clear'])->name('favorites_clear');
 
 Route::get('/search_pds', [SearchController::class, 'search_pds'])->name('search_pds');
 Route::get('/search', [SearchController::class, 'show_search_page'])->name('show_search_page');

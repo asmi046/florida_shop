@@ -100,7 +100,6 @@ const global_app = createApp({
         const store = useStore()
 
         store.dispatch('initialBascet');
-        store.dispatch('initialFavorites');
     }
 })
 

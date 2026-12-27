@@ -43,10 +43,6 @@ class Order extends Model
         'delivery_type',
     ];
 
-    public $with = [
-        'orderProducts'
-    ];
-
     protected $casts = [
         'confirm_address_with_recipient' => 'boolean',
         'anonymous_delivery' => 'boolean',
@@ -66,10 +62,6 @@ class Order extends Model
         $element->pay_status = $orderStatus;
         $element->pay_status_text = $orderStatusText;
         $element->save();
-    }
-
-    public function orderProducts() {
-        return $this->belongsToMany(Product::class);
     }
 
     /**

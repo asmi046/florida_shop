@@ -10,7 +10,7 @@ Laravel 12 (PHP ^8.2) + Vue 3 на фронтенде (сборка через V
 
 ## Структура кода
 
-- `app/Http/Controllers/` — контроллеры публичной части: каталог (`TovarController`, `CategoryController`, `SearchController`), корзина/заказ (`CartController`, `PayController`), блог (`BlogController`), отзывы, избранное, кабинет, sitemap, ленты (`FeedController`).
+- `app/Http/Controllers/` — контроллеры публичной части: каталог (`TovarController`, `CategoryController`, `SearchController`), корзина/заказ (`CartController`, `PayController`), блог (`BlogController`), отзывы, кабинет, sitemap, ленты (`FeedController`).
 - `app/Models/` — Eloquent-модели (`Product`, `Order`, `OrderItem`, `Cart`, `Category`, `ProductOption` и т.д.), трейты в `app/Models/Concerns/` (например `HasProductOptions`).
 - `app/Filters/` — фильтры каталога по query-параметрам: базовый `QueryFilter` (whitelist-стиль: вызывается только метод, имя которого перечислено в списке разрешённых параметров) и `ProductFilter`, `ProductDimensions`.
 - `app/Actions/` — одноразовые действия: формирование текста/медиа заказа для Telegram, OneClick и т.п.
@@ -53,6 +53,7 @@ Laravel 12 (PHP ^8.2) + Vue 3 на фронтенде (сборка через V
 - Фронтенд: Vuex-стор `resources/js/storage.js` (стейт `cart_count`/`cart_tovars`), все изменения корзины идут через actions стора с повторным `dispatch('initialBascet')`; информеры в шапке и мобильном меню реактивно следят за геттером `cartCount`.
 - Кнопка добавления — `resources/js/components/ToBascetBtnPage.vue`; drawer корзины после добавления — `resources/js/components/bascet/CartDrawer.vue` (паттерн существующих модалок `popup_wrapper`), вешается в `resources/views/layouts/all.blade.php`.
 - `GET /bascet/get` возвращает `count` и `position[]` с вложенным `tovar_data` (картинка, название, цена) — для отображения состава корзины отдельных эндпоинтов не требуется.
+- Позиции заказа хранятся в `order_items` (связь `Order::items()`); избранного и связующей таблицы `order_product` в проекте больше нет.
 
 ## Соглашения по коду
 

@@ -5,9 +5,6 @@ export const store = new createStore({
       cart_count: 0,
       cart_tovars: {},
       cart_open: false,
-
-      favorites_count: 0,
-      favorites_tovars: {}
     },
 
     mutations: {
@@ -26,29 +23,12 @@ export const store = new createStore({
         closeCart (state) {
             state.cart_open = false
         },
-
-
-        setFavoritesCount (state, value) {
-            state.favorites_count = value
-        },
-
-        setFavorites (state, value) {
-            state.favorites_tovars = value
-        },
     },
 
     getters: {
         cartCount: state => {
           return state.cart_count
         },
-
-        favoritesCount: state => {
-          return state.favorites_count
-        },
-
-        favoritesList: state => {
-            return state.favorites_tovars
-        }
     },
 
     actions: {
@@ -85,15 +65,5 @@ export const store = new createStore({
             .then(() => context.dispatch('initialBascet'))
             .catch(error => console.log(error));
         },
-
-        initialFavorites(context, value) {
-            axios.get('/favorites/get')
-            .then((response) => {
-                console.log(response.data.count)
-                context.commit('setFavoritesCount', response.data.count)
-                context.commit('setFavorites', response.data.position)
-            })
-            .catch(error => console.log(error));
-        }
       }
   })

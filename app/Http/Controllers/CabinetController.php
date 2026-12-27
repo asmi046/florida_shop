@@ -33,7 +33,7 @@ class CabinetController extends Controller
         $orders = [];
 
         if (auth()->check()) {
-            $orders = Order::with('orderProducts')->where('user_id', auth()->user()->id)->orderBy('created_at',"DESC")->get();
+            $orders = Order::with('items')->where('user_id', auth()->user()->id)->orderBy('created_at',"DESC")->get();
         }
 
         return view('cabinet.orders', ['orders' => $orders]);
