@@ -3,6 +3,7 @@
 namespace App\Orchid\Screens\Category;
 
 use App\Models\Category;
+use App\Support\SiteViewData;
 use Illuminate\Http\Request;
 use Orchid\Screen\Actions\Button;
 use Orchid\Screen\Fields\Input;
@@ -109,6 +110,7 @@ class CategoryCreateScreen extends Screen
         ]);
 
         Category::create($new_data);
+        SiteViewData::flush();
 
         Toast::info('Категория добавлена');
 

@@ -5,6 +5,7 @@ namespace App\Orchid\Screens\Options;
 use Orchid\Screen\Screen;
 
 use App\Models\Option;
+use App\Support\SiteViewData;
 
 use Orchid\Support\Facades\Layout;
 use Orchid\Screen\Fields\Input;
@@ -98,6 +99,7 @@ class EditOptions extends Screen
             $new_data["value"] = strip_tags($new_data["value"]);
 
         Option::where('id', $this->option->id)->update($new_data);
+        SiteViewData::flush();
         Toast::info("Товар сохранен");
     }
 }

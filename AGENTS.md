@@ -17,6 +17,7 @@ Laravel 12 (PHP ^8.2) + Vue 3 на фронтенде (сборка через V
 - `app/Console/Commands/` — интеграция с МойСклад: `FetchMoySkladData`, `UpdateProductsFromMoySklad`, `UpdatePricesFromMoySkladTechPlans`, `MatchProductsWithMoySklad` и др.
 - `app/Orchid/Screens/` — экраны админки Orchid (блог, опции, пользователи, роли, теги продуктов).
 - `app/helpers/allHelpers.php` — глобальные хелперы, подключаются через `app/Providers/HelpersLoadProvider.php`.
+- Настройки сайта, главные категории и праздники для публичных Blade-шаблонов передаются через композеры `OptionsProvider` из `app/Support/SiteViewData.php` (кеш 1 час + мемоизация на запрос). При изменении этих данных в админке обязательно вызывается `SiteViewData::flush()`.
 - `routes/` — `web.php` (основные маршруты), `pages.php` (простые статические страницы через `EasyPageController`), `platform.php` (маршруты Orchid), `api.php` (почти пусто, sanctum), `console.php`.
 - `resources/views/` — Blade-шаблоны (каталог, корзина, кабинет, блог и т.д.).
 - `resources/js/` — Vue 3 приложение: `app.js` создаёт Vue-приложение и регистрирует компоненты (корзина, отзывы, модальные окна, OneClickBuy и т.п.), используется Vuex и axios. Некоторые страницы используют «голый» JS из `public/js/` (sliders.js, filter.js и др.), также собираемый Vite.

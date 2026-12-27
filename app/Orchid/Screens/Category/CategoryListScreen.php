@@ -5,6 +5,7 @@ namespace App\Orchid\Screens\Category;
 use Orchid\Screen\Screen;
 
 use App\Models\Category;
+use App\Support\SiteViewData;
 use App\Orchid\Layouts\Category\CategoryListTable;
 
 use Orchid\Screen\Actions\Link;
@@ -64,6 +65,7 @@ class CategoryListScreen extends Screen
         $dell_elem = Category::where('id', $id)->first();
         if ($dell_elem ) {
             $dell_elem->delete();
+            SiteViewData::flush();
             Toast::info("Категория удалена");
         } else {
             Toast::info("Ошибка при удалении");

@@ -5,6 +5,7 @@ namespace App\Orchid\Screens\Celebration;
 use Orchid\Screen\Screen;
 
 use App\Models\Celebration;
+use App\Support\SiteViewData;
 use App\Orchid\Layouts\Celebration\CelebrationListTable;
 
 use Orchid\Screen\Actions\Link;
@@ -64,6 +65,7 @@ class CelebrationListScreen extends Screen
         $dell_elem = Celebration::where('id', $id)->first();
         if ($dell_elem ) {
             $dell_elem->delete();
+            SiteViewData::flush();
             Toast::info("Праздник удален");
         } else {
             Toast::info("Ошибка при удалении");

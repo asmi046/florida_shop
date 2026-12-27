@@ -5,6 +5,7 @@ namespace App\Orchid\Screens\Celebration;
 use Orchid\Screen\Screen;
 
 use App\Models\Celebration;
+use App\Support\SiteViewData;
 
 use Orchid\Support\Facades\Layout;
 use Orchid\Screen\Fields\Input;
@@ -86,6 +87,7 @@ class CelebrationCreateScreen extends Screen
 
 
         Celebration::create($new_data);
+        SiteViewData::flush();
 
         Toast::info("Праздник добавлен");
 

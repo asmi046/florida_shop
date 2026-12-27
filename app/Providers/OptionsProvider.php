@@ -2,10 +2,8 @@
 
 namespace App\Providers;
 
-use App\Models\Category;
-use App\Models\Celebration;
-use App\Models\Option;
 use App\Support\ProductOptionCatalog;
+use App\Support\SiteViewData;
 use Illuminate\Support\ServiceProvider;
 use View;
 
@@ -18,7 +16,7 @@ class OptionsProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->scoped(SiteViewData::class, fn () => new SiteViewData);
     }
 
     /**
@@ -28,20 +26,36 @@ class OptionsProvider extends ServiceProvider
      */
     public function boot()
     {
-        View::composer('*', function ($view) {
-            $all_options = Option::all();
-            $categoryes = Category::where('in_main', true)->orderBy('order')->get();
-            $celebrations = Celebration::all();
+        $optionsViews = [
+            'about',
+            'contacts',
+            'policy',
+            'policy_accept',
+            'components.social-widget',
+            'components.mobile-bottom-menu',
+            'components.footer-map',
+            'components.phone',
+            'components.headers.top',
+            'components.headers.header-inner',
+            'components.footer',
+            'components.messanger',
+            'components.about-in-main',
+        ];
 
-            $opt = [];
+        View::composer($optionsViews, function ($view) {
+            $view->with('options', app(SiteViewData::class)->options());
+        });
 
-            foreach ($all_options as $otion) {
-                $opt[$otion['name']] = $otion['value'];
-            }
-            View::share('options', $opt);
-            View::share('all_cat', $categoryes);
-            View::share('celebrations', $celebrations);
-            View::share('product_option_types', ProductOptionCatalog::types());
+        View::composer(['components.header-category', 'components.footer', 'components.catalog-menu'], function ($view) {
+            $view->with('all_cat', app(SiteViewData::class)->mainCategories());
+        });
+
+        View::composer('components.catalog-menu', function ($view) {
+            $view->with('celebrations', app(SiteViewData::class)->celebrations());
+        });
+
+        View::composer('components.tovar-filter', function ($view) {
+            $view->with('product_option_types', ProductOptionCatalog::types());
         });
     }
 }
