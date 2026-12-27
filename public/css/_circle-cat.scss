@@ -58,7 +58,7 @@
 
         &:hover {
             .circle {
-                background-color: rgba($main_color, 0.3);
+                background-color: rgba(var(--color-primary-rgb), 0.3);
             }
 
             p {

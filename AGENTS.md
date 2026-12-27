@@ -56,6 +56,13 @@ Laravel 12 (PHP ^8.2) + Vue 3 на фронтенде (сборка через V
 - `GET /bascet/get` возвращает `count` и `position[]` с вложенным `tovar_data` (картинка, название, цена) — для отображения состава корзины отдельных эндпоинтов не требуется.
 - Позиции заказа хранятся в `order_items` (связь `Order::items()`); избранного и связующей таблицы `order_product` в проекте больше нет.
 
+## Цветовые темы
+
+- Палитры заданы CSS-переменными в `public/css/_themes.scss` и переключаются атрибутом `data-theme` на `<html>` (`resources/views/layouts/all.blade.php`).
+- Активная тема — `config/theme.php` (`SITE_THEME` в `.env`, по умолчанию `terracotta`; старая — `classic`; также `sage`, `cocoa` и близкие к примерам `dusty-rose`, `orchid`, `coral`, `raspberry`, `wine`).
+- SCSS-переменные `$main_color` и др. в `_vars.scss` ссылаются на `var(--color-*)`; для прозрачных заливок используется `rgba(var(--color-primary-rgb), ...)`.
+- При `SITE_THEME_SWITCHER=true` выводится плавающий переключатель тем, сохраняющий выбор в `localStorage` (`preview_theme`).
+
 ## Соглашения по коду
 
 - Комментарии и документация пишутся на русском языке — при добавлении комментариев придерживайтесь этого.

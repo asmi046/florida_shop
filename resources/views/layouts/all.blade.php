@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="{{ config('theme.active', 'terracotta') }}">
 
 <head>
     <meta charset="UTF-8">
@@ -231,6 +231,82 @@
 
 
     <script src="{{ asset('js/lib/swiper/swiper-bundle.min.js') }}"></script>
+
+    @if(config('theme.switcher'))
+        <div class="theme-switcher" id="themeSwitcher">
+            <div class="theme-switcher__title">
+                <span>Цветовая схема</span>
+                <button type="button" class="theme-switcher__close" id="themeSwitcherClose" aria-label="Свернуть">&times;</button>
+            </div>
+            <div class="theme-switcher__list">
+                <button type="button" class="theme-switcher__btn" data-set-theme="terracotta">
+                    <span class="theme-switcher__dot" style="background:#b85a40"></span> Терракота и шалфей
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="classic">
+                    <span class="theme-switcher__dot" style="background:#3171a5"></span> Старая (сине-зелёная)
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="sage">
+                    <span class="theme-switcher__dot" style="background:#4f6f5a"></span> Шалфей и карамель
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="cocoa">
+                    <span class="theme-switcher__dot" style="background:#7a4b3a"></span> Какао и пудра
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="dusty-rose">
+                    <span class="theme-switcher__dot" style="background:#a53d63"></span> Пыльная роза (как Ростов)
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="orchid">
+                    <span class="theme-switcher__dot" style="background:#7f0fd6"></span> Орхидея (как Vanda)
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="coral">
+                    <span class="theme-switcher__dot" style="background:#f82952"></span> Коралл и золото (Майя)
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="raspberry">
+                    <span class="theme-switcher__dot" style="background:#d43084"></span> Малина (как Лепесток)
+                </button>
+                <button type="button" class="theme-switcher__btn" data-set-theme="wine">
+                    <span class="theme-switcher__dot" style="background:#8c2d4b"></span> Винная роза
+                </button>
+            </div>
+        </div>
+        <button type="button" class="theme-switcher__toggle" id="themeSwitcherToggle">Тема сайта</button>
+        <script>
+            (function () {
+                var root = document.documentElement;
+                var box = document.getElementById('themeSwitcher');
+                var toggleBtn = document.getElementById('themeSwitcherToggle');
+                var buttons = box.querySelectorAll('[data-set-theme]');
+
+                function syncActive(name) {
+                    buttons.forEach(function (b) {
+                        b.classList.toggle('theme-switcher__btn--active', b.getAttribute('data-set-theme') === name);
+                    });
+                }
+
+                var saved = null;
+                try { saved = localStorage.getItem('preview_theme'); } catch (e) {}
+                if (saved) root.setAttribute('data-theme', saved);
+                syncActive(root.getAttribute('data-theme'));
+
+                buttons.forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var name = b.getAttribute('data-set-theme');
+                        root.setAttribute('data-theme', name);
+                        try { localStorage.setItem('preview_theme', name); } catch (e) {}
+                        syncActive(name);
+                    });
+                });
+
+                document.getElementById('themeSwitcherClose').addEventListener('click', function () {
+                    box.classList.add('theme-switcher--hidden');
+                    toggleBtn.classList.add('theme-switcher__toggle--visible');
+                });
+                toggleBtn.addEventListener('click', function () {
+                    box.classList.remove('theme-switcher--hidden');
+                    toggleBtn.classList.remove('theme-switcher__toggle--visible');
+                });
+            })();
+        </script>
+    @endif
 </body>
 
 

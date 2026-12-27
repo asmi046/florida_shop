@@ -317,7 +317,7 @@ input._error {
 
     .policy_des a:hover{
         text-decoration: underline;
-        color:#5aa495
+        color:var(--color-secondary)
     }
     .policy_des a{
         color:#004F44;

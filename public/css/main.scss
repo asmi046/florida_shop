@@ -2,6 +2,7 @@
 
 @import "fonts";
 @import "vars";
+@import "themes";
 @import "null";
 @import "buttons";
 @import "icon-a";
@@ -1400,7 +1401,7 @@ textarea {
     }
 
     th {
-        background-color: rgba($main_color, 0.5);
+        background-color: rgba(var(--color-primary-rgb), 0.5);
     }
 
     tr th:first-child,
@@ -1409,11 +1410,11 @@ textarea {
     }
 
     tr td {
-        background-color: rgba($main_color, 0.1);
+        background-color: rgba(var(--color-primary-rgb), 0.1);
     }
 
     tr:nth-child(odd) td {
-        background-color: rgba($main_color, 0.2);
+        background-color: rgba(var(--color-primary-rgb), 0.2);
     }
 
     td {

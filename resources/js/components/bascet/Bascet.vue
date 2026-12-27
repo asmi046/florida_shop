@@ -775,7 +775,7 @@ export default {
     width: unset !important;
     min-height: unset;
     margin: 0;
-    accent-color: #004f44;
+    accent-color: var(--color-primary);
 }
 
 .pay_type_intro {

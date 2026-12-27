@@ -1,0 +1,221 @@
+// Цветовые схемы сайта. Активная задаётся атрибутом data-theme на <html>.
+// Токены с -rgb нужны для rgba(var(--...-rgb), alpha) в SCSS.
+
+:root,
+[data-theme="terracotta"] {
+    --color-primary: #b85a40;
+    --color-primary-rgb: 184, 90, 64;
+    --color-hover: #9c4730;
+    --color-secondary: #6e7f63;
+    --color-text: #2d2521;
+    --color-bg-soft: #faf6f0;
+    --color-border: #e6dcd2;
+    --color-muted: #a8968a;
+    --main-color: #b85a40;
+    --main-hover-color: #9c4730;
+    --main-black-color: var(--color-text);
+}
+
+// Старая тема (сине-зелёная) — значения до введения пресетов.
+[data-theme="classic"] {
+    --color-primary: #004f44;
+    --color-primary-rgb: 0, 79, 68;
+    --color-hover: #273772;
+    --color-secondary: #5aa495;
+    --color-text: #161615;
+    --color-bg-soft: #f5f5f5;
+    --color-border: #b4c5c5;
+    --color-muted: #b4c5c5;
+    --main-color: #3171a5;
+    --main-hover-color: #42aaff;
+    --main-black-color: #161615;
+}
+
+[data-theme="sage"] {
+    --color-primary: #4f6f5a;
+    --color-primary-rgb: 79, 111, 90;
+    --color-hover: #3b5644;
+    --color-secondary: #b88352;
+    --color-text: #232b25;
+    --color-bg-soft: #f3f6f1;
+    --color-border: #d3ddd1;
+    --color-muted: #94a398;
+    --main-color: #4f6f5a;
+    --main-hover-color: #3b5644;
+    --main-black-color: var(--color-text);
+}
+
+[data-theme="cocoa"] {
+    --color-primary: #7a4b3a;
+    --color-primary-rgb: 122, 75, 58;
+    --color-hover: #5d372a;
+    --color-secondary: #b5857c;
+    --color-text: #2b201c;
+    --color-bg-soft: #f8f3ef;
+    --color-border: #e5d6ce;
+    --color-muted: #a99389;
+    --main-color: #7a4b3a;
+    --main-hover-color: #5d372a;
+    --main-black-color: var(--color-text);
+}
+
+// Схемы, близкие к сайтам-примерам.
+[data-theme="dusty-rose"] {
+    --color-primary: #a53d63;
+    --color-primary-rgb: 165, 61, 99;
+    --color-hover: #87304f;
+    --color-secondary: #c98aa0;
+    --color-text: #292125;
+    --color-bg-soft: #fbf5f7;
+    --color-border: #eedbe1;
+    --color-muted: #b89aa5;
+    --main-color: #a53d63;
+    --main-hover-color: #87304f;
+    --main-black-color: var(--color-text);
+}
+
+[data-theme="orchid"] {
+    --color-primary: #7f0fd6;
+    --color-primary-rgb: 127, 15, 214;
+    --color-hover: #640ab0;
+    --color-secondary: #e063b8;
+    --color-text: #26202b;
+    --color-bg-soft: #f8f3fd;
+    --color-border: #e8daf8;
+    --color-muted: #ab94c4;
+    --main-color: #7f0fd6;
+    --main-hover-color: #640ab0;
+    --main-black-color: var(--color-text);
+}
+
+[data-theme="coral"] {
+    --color-primary: #f82952;
+    --color-primary-rgb: 248, 41, 82;
+    --color-hover: #d4143d;
+    --color-secondary: #d99b2b;
+    --color-text: #242424;
+    --color-bg-soft: #fff7f4;
+    --color-border: #fbd9de;
+    --color-muted: #d69aa4;
+    --main-color: #f82952;
+    --main-hover-color: #d4143d;
+    --main-black-color: var(--color-text);
+}
+
+[data-theme="raspberry"] {
+    --color-primary: #d43084;
+    --color-primary-rgb: 212, 48, 132;
+    --color-hover: #b0226b;
+    --color-secondary: #8e3d7a;
+    --color-text: #221b26;
+    --color-bg-soft: #fdf4f9;
+    --color-border: #f5d7e8;
+    --color-muted: #c48aa9;
+    --main-color: #d43084;
+    --main-hover-color: #b0226b;
+    --main-black-color: var(--color-text);
+}
+
+[data-theme="wine"] {
+    --color-primary: #8c2d4b;
+    --color-primary-rgb: 140, 45, 75;
+    --color-hover: #6f203a;
+    --color-secondary: #d49a9a;
+    --color-text: #2b1e23;
+    --color-bg-soft: #faf3f5;
+    --color-border: #ead5dc;
+    --color-muted: #b48f9b;
+    --main-color: #8c2d4b;
+    --main-hover-color: #6f203a;
+    --main-black-color: var(--color-text);
+}
+
+.theme-switcher {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 900;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 10px 12px;
+    font-size: 12px;
+    max-width: 230px;
+    border: 1px solid #eee;
+
+    &__title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__close {
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: #999;
+        font-size: 16px;
+        line-height: 1;
+        padding: 0;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 5px 7px;
+        border-radius: 7px;
+        border: 1px solid #eee;
+        background: #fafafa;
+        cursor: pointer;
+        font-size: 12px;
+        text-align: left;
+        color: #222;
+
+        &--active {
+            border-color: #999;
+            background: #f0f0f0;
+        }
+    }
+
+    &__dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    &__toggle {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 899;
+        padding: 7px 11px;
+        border-radius: 20px;
+        border: 1px solid #ddd;
+        background: #fff;
+        font-size: 12px;
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: none;
+
+        &--visible {
+            display: block;
+        }
+    }
+
+    &--hidden {
+        display: none;
+    }
+}

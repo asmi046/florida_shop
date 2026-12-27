@@ -154,7 +154,7 @@ export default {
 
     .policy_descr a:hover{
         text-decoration: underline;
-        color: #5aa495;
+        color: var(--color-secondary);
     }
 
     .sending_form .control_wrap button{
