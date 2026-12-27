@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Vite;
 use Tests\TestCase;
 
 class CssAssetLoadingTest extends TestCase
@@ -14,11 +15,11 @@ class CssAssetLoadingTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertSame(3, $this->countBuiltStylesheets($html));
+        $this->assertSame($this->isHot() ? 2 : 3, $this->countViteStylesheets($html));
         $this->assertSame(5, $this->countModuleScripts($html));
-        $this->assertSame(0, $this->countStylesheetAsset($html, '/build/assets/auth-'));
-        $this->assertSame(0, $this->countStylesheetAsset($html, '/build/assets/cabinet-'));
-        $this->assertSame(0, $this->countStylesheetAsset($html, '/build/assets/glightbox-'));
+        $this->assertSame(0, $this->countStylesheetAsset($html, 'auth'));
+        $this->assertSame(0, $this->countStylesheetAsset($html, 'cabinet'));
+        $this->assertSame(0, $this->countStylesheetAsset($html, 'glightbox'));
         $this->assertStringNotContainsString('mainsearch', $html);
     }
 
@@ -27,8 +28,8 @@ class CssAssetLoadingTest extends TestCase
         foreach (['/login', '/register', '/passrec'] as $uri) {
             $html = $this->get($uri)->assertOk()->getContent();
 
-            $this->assertSame(1, $this->countStylesheetAsset($html, '/build/assets/auth-'), $uri);
-            $this->assertSame(0, $this->countStylesheetAsset($html, '/build/assets/cabinet-'), $uri);
+            $this->assertSame(1, $this->countStylesheetAsset($html, 'auth'), $uri);
+            $this->assertSame(0, $this->countStylesheetAsset($html, 'cabinet'), $uri);
         }
     }
 
@@ -41,11 +42,11 @@ class CssAssetLoadingTest extends TestCase
         ]);
 
         $mainHtml = $this->actingAs($user)->get('/cabinet')->assertOk()->getContent();
-        $this->assertSame(1, $this->countStylesheetAsset($mainHtml, '/build/assets/cabinet-'));
-        $this->assertSame(0, $this->countStylesheetAsset($mainHtml, '/build/assets/auth-'));
+        $this->assertSame(1, $this->countStylesheetAsset($mainHtml, 'cabinet'));
+        $this->assertSame(0, $this->countStylesheetAsset($mainHtml, 'auth'));
 
         $ordersHtml = $this->actingAs($user)->get('/cabinet/orders')->assertOk()->getContent();
-        $this->assertSame(1, $this->countStylesheetAsset($ordersHtml, '/build/assets/cabinet-'));
+        $this->assertSame(1, $this->countStylesheetAsset($ordersHtml, 'cabinet'));
     }
 
     public function test_glightbox_is_not_imported_statically_in_global_app(): void
@@ -57,10 +58,12 @@ class CssAssetLoadingTest extends TestCase
         $this->assertStringContainsString("import('glightbox/dist/css/glightbox.css')", $appJs);
     }
 
-    private function countStylesheetAsset(string $html, string $needle): int
+    private function countStylesheetAsset(string $html, string $asset): int
     {
         preg_match_all('/<link[^>]+>/i', $html, $matches);
+        $needle = $this->isHot() ? "/public/css/{$asset}.css" : "/build/assets/{$asset}-";
         $count = 0;
+
         foreach ($matches[0] as $tag) {
             if (str_contains($tag, 'rel="stylesheet"') && str_contains($tag, $needle)) {
                 $count++;
@@ -70,12 +73,16 @@ class CssAssetLoadingTest extends TestCase
         return $count;
     }
 
-    private function countBuiltStylesheets(string $html): int
+    private function countViteStylesheets(string $html): int
     {
         preg_match_all('/<link[^>]+>/i', $html, $matches);
         $count = 0;
+
         foreach ($matches[0] as $tag) {
-            if (str_contains($tag, 'rel="stylesheet"') && str_contains($tag, '/build/assets/')) {
+            if (! str_contains($tag, 'rel="stylesheet"') || str_contains($tag, 'swiper-bundle.min.css')) {
+                continue;
+            }
+            if ($this->isHot() || str_contains($tag, '/build/assets/')) {
                 $count++;
             }
         }
@@ -85,8 +92,20 @@ class CssAssetLoadingTest extends TestCase
 
     private function countModuleScripts(string $html): int
     {
-        preg_match_all('/<script[^>]+type="module"[^>]+src="[^"]+\/build\/assets\/[^"]+\.js"/i', $html, $matches);
+        preg_match_all('/<script[^>]+type="module"[^>]+src="[^"]+"/i', $html, $matches);
+        $count = 0;
 
-        return count($matches[0]);
+        foreach ($matches[0] as $tag) {
+            if (! str_contains($tag, '@vite/client')) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    private function isHot(): bool
+    {
+        return app(Vite::class)->isRunningHot();
     }
 }
