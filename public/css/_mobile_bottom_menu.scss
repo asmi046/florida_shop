@@ -34,10 +34,6 @@
     border-right: none;
 }
 
-.mobile_bottom_menu .bm_btn .icon.icon-ec_icon_abort{
-    font-size: 24px;
-    line-height: 1.5;
-}
 
 .mobile_bottom_menu {
 
@@ -68,23 +64,7 @@
    position: relative;
 }
 
-.bascet_blk {
-    position:relative;
-}
 
-.bascet_blk .bascet_counter {
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    border-radius: 10px;
-    color: white;
-    background-color: #F18614;
-    font-size: 8px;
-    text-align: center;
-    line-height: 14px;
-    right: -5px;
-    top: 5px;
-}
 
 
 .mobile_bottom_menu .bm_btn .icon::before{

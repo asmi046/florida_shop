@@ -1,5 +1,9 @@
 @extends('layouts.all')
 
+@push('styles')
+    @vite(['public/css/cabinet.css'])
+@endpush
+
 @php
     $title = "Мои заказы"
 @endphp

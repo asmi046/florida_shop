@@ -5,44 +5,11 @@
     margin: auto 20px 10px 20px;
 } */
 
-.header__bascket .bascet_counter {
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    border-radius: 10px;
-    color: white;
-    background-color: #6bb431;
-    font-size: 8px;
-    text-align: center;
-    line-height: 14px;
-    left: 14px;
-    top: -4px;
-}
 
-.header__bascket {
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    position: relative;
-  }
 
-.header__bascket:before {
-    content: "";
-    float: left;
-    width: 21px;
-    height: 21px;
-    margin-right: 8px;
-    background-size: 100%;
-    background-position: 0 0;
-    background-repeat: no-repeat;
-    background-image: url("../img/icons/bascet.svg");
-}
 
 /* Значек карзины end*/
 
-.header__bascket:hover:before {
-    background-image: url("../img/icons/bascet_hover.svg");
-}
 
 .bascet {
     width: 100%;
@@ -336,9 +303,6 @@
     margin: auto 0 0 0;
 }
 
-.tl-side {
-    display: flex;
-}
 
 .form_btn_wrapper {
     display: flex;
@@ -372,13 +336,7 @@
     display: inline-block;
 }
 
-.btn_fill:hover .btnLoader {
-    background-image: url(../img/icons/loader_green.svg);
-}
 
-.card_bascet_btn {
-    display: none;
-}
 
 .number_wrapper {
     display: flex;

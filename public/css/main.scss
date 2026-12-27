@@ -22,17 +22,8 @@
     display: flex;
 }
 
-.f_c {
-    flex-direction: column;
-}
 
-.j_sb {
-    justify-content: space-between;
-}
 
-.g20 {
-    gap: 20px;
-}
 
 .g40 {
     gap: 40px;
@@ -86,19 +77,7 @@ header .messendger_head_blk {
 
 /*--------Блок управления в шапке----------*/
 
-#header_control {
-    border-top: 1px solid #d2d1d1;
-    border-bottom: 1px solid #d2d1d1;
-    position: sticky;
-    top: 0;
-    background-color: white;
-    z-index: 9999;
-}
 
-#header_control ._wrapper {
-    display: flex;
-    justify-content: var(--main-hover-color);
-}
 
 .catalog_btn:hover {
     color: white;
@@ -131,28 +110,8 @@ header .messendger_head_blk {
     top: 3px;
 }
 
-.header_search_form {
-    background-color: #f4f4f4;
-    border-radius: 16px;
-    min-height: 50px;
-    display: block;
-    display: flex;
-    margin: auto 20px;
-    position: relative;
-    flex: 1;
-}
 
-.header_search_button::before {
-    font-size: 22px;
-}
 
-.header_search_button {
-    width: 25px;
-    margin: 0 10px 0 20px;
-    border-radius: 16px;
-    left: -54px;
-    top: 3px;
-}
 
 /*-Телефон-*/
 .phone_head_blk {
@@ -219,190 +178,42 @@ header .messendger_head_blk {
     font-size: 20px;
 }
 
-.bascet_head {
-    border: 1px solid var(--main-color);
-    border-radius: 16px;
-    padding: 14px 26px 14px 56px;
-    color: var(--main-color);
-    position: relative;
-    margin: auto 0 auto auto;
-}
 
-.bascet_head.active::before {
-    color: white;
-}
 
-.bascet_head.active {
-    color: white;
-    border: var(--main-hover-color);
-    background-color: var(--main-hover-color);
-}
 
-.bascet_head::before {
-    position: absolute;
-    width: 18px;
-    height: 20px;
-    left: 22px;
-    top: calc(50% - 12px);
-    font-size: 20px;
-}
 
-.bascet_head:hover::before {
-    color: white;
-}
 
-.bascet_head:hover {
-    background-color: var(--main-hover-color);
-    border-color: var(--main-hover-color);
-    color: white;
-}
 
 /*--------Блок управления в шапке end----------*/
 
 /*--------Категории в шапке----------*/
 
-#head_category ul {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-}
 
-#head_category ul li.hidenet {
-    display: none;
-}
 
-#head_category ul a:hover {
-    background-color: var(--main-hover-color);
-    border-color: var(--main-hover-color);
-    color: white;
-}
 
-#head_category ul a {
-    border-radius: 9px;
-    border: 1px solid var(--main-color);
-    padding: 5px 25px;
-    position: relative;
-    color: #757474;
-    white-space: nowrap;
-    display: block;
-}
 
-#head_category ul a.more,
-#head_category ul a.action {
-    padding: 5px 35px 5px 15px;
-}
 
-#head_category ul a.action::before {
-    content: "";
-}
 
-#head_category ul a.action:hover::after {
-    color: white;
-}
 
-#head_category ul a.more::before {
-    content: "";
-}
 
-#head_category ul a.more:hover::after {
-    color: white;
-}
 
-#head_category ul a.more::after,
-#head_category ul a.action::after {
-    position: absolute;
-    width: 15px;
-    height: 20px;
-    right: 12px;
-    top: calc(50% - 10px);
-}
 
-#head_category ul a.more::after {
-    width: 6px;
-    height: 13px;
-    transform: rotate(90deg);
-    right: 12px;
-    top: calc(50% - 6px);
-    font-size: 12px;
-}
 
-#head_category ul a.active {
-    background-color: var(--main-hover-color);
-    border-color: var(--main-hover-color);
-    color: white;
-}
 
-#head_category ul a.active::after {
-    color: white;
-    transform: rotate(-90deg);
-}
 
-.more_wrapper .ower_cat {
-    display: none;
-    width: 300px;
-    position: absolute;
-    right: 0;
-    top: 50px;
-    background-color: white;
-    border: 1px solid var(--main-color);
-    border-radius: 9px;
-    padding: 10px 0;
-    flex-direction: column;
-    z-index: 9000;
-}
 
-.more_wrapper .ower_cat.showed {
-    display: flex;
-}
 
-.more_wrapper .ower_cat a {
-    border: none !important;
-}
 
-.more_wrapper {
-    position: relative;
-}
 
 /*--------Категории в шапке end----------*/
 
 /*--------Баннер----------*/
 
-.banner_wrapper {
-    width: 100%;
-    border-radius: 36px;
-    overflow: hidden;
-    position: relative;
-}
 
-.banner_wrapper .white_shadow {
-    position: absolute;
-    left: 0;
-    right: 0;
-    background: linear-gradient(to right, #ffffffa1, #ffffff00);
-    z-index: 21;
-    height: 100%;
-}
 
-.banner_wrapper img {
-    z-index: 11;
-}
 
-.banner_wrapper .text_blk p {
-    font-style: italic;
-    font-size: 22px;
-}
 
-.banner_wrapper .text_blk h1 {
-    font-size: 58px;
-    margin-bottom: 10px;
-}
 
-.banner_wrapper .text_blk {
-    position: absolute;
-    z-index: 111;
-    top: calc(50% - 70px);
-    left: 10%;
-}
 
 /*--------Баннер end----------*/
 
@@ -684,10 +495,6 @@ header .messendger_head_blk {
     margin-bottom: 30px;
 }
 
-.text_blk .read_more {
-    margin-top: 20px;
-    display: inline-block;
-}
 
 .text_blk p {
     margin: 1.5em 0;
@@ -720,40 +527,10 @@ header .messendger_head_blk {
 
 /*--------Подвал----------*/
 
-.footer_contacts {
-    margin: auto 0 auto auto;
-    display: flex;
-    flex-direction: column;
-}
 
-.footer_contacts .adress::before {
-    position: absolute;
-    width: 19px;
-    height: 27px;
-    left: -30px;
-    top: -2px;
-    font-size: 27px;
-}
 
-.footer_contacts .adress {
-    font-size: 22px;
-    margin-bottom: 10px;
-    position: relative;
-}
 
-.footer_contacts .phone::before {
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    left: -30px;
-    top: 2px;
-    font-size: 22px;
-}
 
-.footer_contacts .phone {
-    position: relative;
-    font-size: 22px;
-}
 
 /*--------Подвал end----------*/
 
@@ -800,36 +577,10 @@ input {
     }
 }
 
-.radio_label {
-    width: 100%;
-    display: block;
-    margin: 10px 0;
-}
 
-.radio_label input {
-    display: none;
-}
 
-.radio_label input:checked ~ span:before {
-    content: "";
-    background-color: $main_color;
-    border: 3px solid #f4f4f4;
-}
 
-.radio_label span:before {
-    content: "";
-    border-radius: 30px;
-    background-color: #f4f4f4;
-    width: 18px;
-    height: 18px;
-    position: absolute;
-    left: 0;
-}
 
-.radio_label span {
-    padding-left: 30px;
-    position: relative;
-}
 
 textarea {
     padding-top: 10px;
@@ -915,27 +666,9 @@ textarea {
     border-color: var(--main-hover-color);
 }
 
-.btn_whatsapp:hover {
-    background-color: #128c7e;
-    border-color: #128c7e;
-}
 
-.btn_whatsapp {
-    background-color: #25d366;
-    border-color: #25d366;
-    color: white;
-}
 
-.btn_white {
-    background-color: white;
-    color: var(--main-color);
-}
 
-.btn_white:hover {
-    background-color: white;
-    color: var(--main-color);
-    opacity: 0.8;
-}
 
 .btn_empty {
     background-color: white;
@@ -948,22 +681,7 @@ textarea {
     color: white;
 }
 
-.btn_icon_after {
-    padding-right: 40px;
-}
 
-.btn_icon_after::after {
-    content: "";
-    position: absolute;
-    width: 12px;
-    height: 6px;
-    right: 15px;
-    top: calc(50% - 2px);
-    background-image: url(../img/icons/arrow-white.svg);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
 
 .ch_label {
     width: 100%;
@@ -1113,13 +831,6 @@ textarea {
     background-color: grey;
 }
 
-.all_city_list::-webkit-scrollbar-thumb,
-.page__sidebar-navigation-menu::-webkit-scrollbar-thumb,
-.page__sidebar-navigation-body-menu-options::-webkit-scrollbar-thumb {
-    width: 5px;
-    border-radius: 2.5px;
-    background: #dde5ec;
-}
 
 /*-----Скролбар end-----*/
 
@@ -1159,28 +870,9 @@ textarea {
 /*-----Блок контактов на странице end-----*/
 
 /*-----Страница отзывов-----*/
-.rew_in_page {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-}
 
-.rew_in_page .rew_blk {
-    width: 32%;
-    padding: 70px 30px 20px 30px;
-    margin-bottom: 20px;
-    background-color: white;
-    color: var(--main-color);
-    border: 1px solid var(--main-color);
-}
 
-.rew_in_page .rew_blk a {
-    color: var(--main-color);
-}
 
-.rew_in_page .rew_blk .foto_wrapper {
-    border: 4px solid var(--main-color);
-}
 
 @media (max-width: 1024px) {
     .rew_in_page .rew_blk {
@@ -1784,3 +1476,4 @@ textarea {
 @import "footer";
 @import "cookie";
 @import "tovar_galery_splide";
+@import "catalog_menu";

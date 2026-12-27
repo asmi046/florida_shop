@@ -1,5 +1,9 @@
 @extends('layouts.all')
 
+@push('styles')
+    @vite(['public/css/auth.css'])
+@endpush
+
 @php
     $title = "Восстановление пароля"
 @endphp

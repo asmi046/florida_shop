@@ -28,9 +28,6 @@ import VueAxios from 'vue-axios'
 import './sliders.js'
 import './scroll.js'
 
-import Glightbox from 'glightbox'
-import 'glightbox/dist/css/glightbox.css'
-
 const glightboxOptions = {
     touchNavigation: true,
     loop: false,
@@ -51,25 +48,38 @@ const glightboxOptions = {
 }
 
 let videoLightbox = null
+let lightboxModulePromise = null
 
-// Vue компилирует содержимое #global_app и пересоздаёт узлы при обновлениях,
-// поэтому не полагаемся на привязку glightbox к элементам при инициализации.
-// Клик обрабатывается делегированием на document, а в lightbox попадает
-// только один триггер — так каждая карточка открывает свой ролик.
-document.addEventListener('click', (event) => {
+// JS и CSS лайтбокса подгружаются только при первом клике на видео.
+// Делегирование нужно, потому что Vue перерисовывает карточки внутри #global_app.
+document.addEventListener('click', async (event) => {
     const trigger = event.target.closest('.glightbox')
     if (!trigger) return
 
     event.preventDefault()
 
-    if (!videoLightbox) {
-        videoLightbox = Glightbox({ ...glightboxOptions, elements: [] })
-    }
+    try {
+        if (!lightboxModulePromise) {
+            lightboxModulePromise = Promise.all([
+                import('glightbox'),
+                import('glightbox/dist/css/glightbox.css'),
+            ])
+        }
 
-    videoLightbox.settings.elements = [trigger]
-    videoLightbox.elements = []
-    videoLightbox.reload()
-    videoLightbox.open(trigger)
+        const [{ default: Glightbox }] = await lightboxModulePromise
+
+        if (!videoLightbox) {
+            videoLightbox = Glightbox({ ...glightboxOptions, elements: [] })
+        }
+
+        videoLightbox.settings.elements = [trigger]
+        videoLightbox.elements = []
+        videoLightbox.reload()
+        videoLightbox.open(trigger)
+    } catch (error) {
+        lightboxModulePromise = null
+        console.error('Не удалось загрузить видео-лайтбокс', error)
+    }
 })
 
 import { VMaskDirective } from 'v-slim-mask'
