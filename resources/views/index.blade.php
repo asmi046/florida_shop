@@ -11,6 +11,7 @@
 
 @section('content')
     <x-headers.header></x-headers.header>
+    <x-main-banner-slider></x-main-banner-slider>
 
     <x-main-category-list></x-main-category-list>
 

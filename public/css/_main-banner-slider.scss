@@ -1,0 +1,165 @@
+.main-banner-slider {
+    width: 100%;
+    height: auto;
+
+    .swiper {
+        width: 100%;
+        height: auto;
+    }
+
+    .swiper-slide {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        padding: 36px 0 48px;
+        box-sizing: border-box;
+
+        @media (max-width: 520px) {
+            padding: 24px 0 36px;
+        }
+    }
+
+    .slide-background {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .slide-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .slide-reiting {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 12px;
+
+        iframe {
+            display: block;
+        }
+
+        @media (max-width: 520px) {
+            display: none;
+        }
+    }
+
+    .slide-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        width: 100%;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 60px;
+        box-sizing: border-box;
+
+        @media (max-width: 520px) {
+            padding: 0 32px;
+        }
+    }
+
+    .slide-title {
+        margin: 0 0 8px;
+        font-size: 42px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+
+        @media (max-width: 520px) {
+            font-size: 22px;
+        }
+    }
+
+    .slide-subtitle {
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 1.35;
+        text-align: center;
+
+        @media (max-width: 520px) {
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+    }
+
+    .slide-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.28);
+        backdrop-filter: blur(6px);
+        color: #fff;
+        text-decoration: none;
+        font-size: 15px;
+        line-height: 1.2;
+        transition: all 0.3s ease;
+
+        .slide-button-arrow {
+            margin-left: 10px;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #222;
+        }
+
+        @media (max-width: 520px) {
+            padding: 9px 24px;
+            font-size: 14px;
+        }
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        color: #fff;
+    }
+
+    .swiper-button-prev {
+        left: 2px;
+    }
+
+    .swiper-button-next {
+        right: 2px;
+    }
+
+    .swiper-button-prev:after,
+    .swiper-button-next:after {
+        font-size: 20px;
+
+        @media (max-width: 520px) {
+            font-size: 16px;
+        }
+    }
+
+    .swiper-pagination-bullet {
+        background-color: #fff;
+        opacity: 0.5;
+
+        &-active {
+            opacity: 1;
+        }
+    }
+}
