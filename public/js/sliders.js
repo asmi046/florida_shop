@@ -116,7 +116,7 @@ document.querySelectorAll('.main_tovar_slider').forEach(function (sliderEl) {
     var isNews = sliderEl.classList.contains('news_slider');
 
     new Swiper(sliderEl, {
-        slidesPerView: 2,
+        slidesPerView: 2.2,
         spaceBetween: 10,
         watchOverflow: true,
         navigation: {
@@ -125,15 +125,15 @@ document.querySelectorAll('.main_tovar_slider').forEach(function (sliderEl) {
         },
         breakpoints: {
             768: {
-                slidesPerView: 3,
+                slidesPerView: 3.2,
                 spaceBetween: 15,
             },
             1024: {
-                slidesPerView: 4,
+                slidesPerView: 4.2,
                 spaceBetween: 15,
             },
             1440: {
-                slidesPerView: 5,
+                slidesPerView: 5.2,
                 spaceBetween: 10,
             },
         },

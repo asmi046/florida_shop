@@ -20,8 +20,18 @@
 
     <section class="sales_hits_section">
         <div class="_wrapper">
-            <h2>Новинки</h2>
-            <div class="swiper_obj main_tovar_slider_wrapper">
+            <div class="main_tovar_slider_header">
+                <h2>Новинки</h2>
+                <div class="main_tovar_slider_arrows">
+                    <button type="button" class="btn_all main_tovar_arrow prev news_slider_prev" aria-label="Предыдущий товар">
+                        <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                    </button>
+                    <button type="button" class="btn_all main_tovar_arrow next news_slider_next" aria-label="Следующий товар">
+                        <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="main_tovar_slider_wrapper">
                 <div class="swiper main_tovar_slider news_slider">
                     <div class="swiper-wrapper">
                         @foreach ($news as $tovar)
@@ -31,21 +41,24 @@
                         @endforeach
                     </div>
                 </div>
-
-                <button type="button" class="btn_all btn_left news_slider_prev" aria-label="Предыдущий товар">
-                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
-                </button>
-                <button type="button" class="btn_all btn_right news_slider_next" aria-label="Следующий товар">
-                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
-                </button>
             </div>
         </div>
     </section>
 
     <section class="sales_hits_section">
         <div class="_wrapper">
-            <h2>Хиты продаж</h2>
-            <div class="swiper_obj main_tovar_slider_wrapper">
+            <div class="main_tovar_slider_header">
+                <h2>Хиты продаж</h2>
+                <div class="main_tovar_slider_arrows">
+                    <button type="button" class="btn_all main_tovar_arrow prev hits_slider_prev" aria-label="Предыдущий товар">
+                        <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                    </button>
+                    <button type="button" class="btn_all main_tovar_arrow next hits_slider_next" aria-label="Следующий товар">
+                        <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="main_tovar_slider_wrapper">
                 <div class="swiper main_tovar_slider hits_slider">
                     <div class="swiper-wrapper">
                         @foreach ($hits as $tovar)
@@ -55,13 +68,6 @@
                         @endforeach
                     </div>
                 </div>
-
-                <button type="button" class="btn_all btn_left hits_slider_prev" aria-label="Предыдущий товар">
-                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
-                </button>
-                <button type="button" class="btn_all btn_right hits_slider_next" aria-label="Следующий товар">
-                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
-                </button>
             </div>
         </div>
     </section>
