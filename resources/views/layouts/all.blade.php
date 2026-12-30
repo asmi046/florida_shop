@@ -52,7 +52,7 @@
         window.storage = "{{ asset('storage') }}";
     </script>
 
-    @vite(['public/fonts/icons/style.css', 'public/css/main.scss', 'resources/js/app.js', 'public/js/sliders.js', 'public/js/filter.js', 'public/js/map.js', 'public/js/catalog_menu.js'])
+    @vite(['public/fonts/icons/style.css', 'public/css/main.scss', 'resources/js/app.js', 'public/js/sliders.js', 'public/js/filter.js', 'public/js/map.js', 'public/js/catalog_menu.js', 'public/js/snow.js'])
     @stack('styles')
 
     @jsonld(jsonld_raw(

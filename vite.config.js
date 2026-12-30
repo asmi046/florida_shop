@@ -17,6 +17,7 @@ export default defineConfig({
                 'public/js/filter.js',
                 'public/js/map.js',
                 'public/js/catalog_menu.js',
+                'public/js/snow.js',
             ],
             refresh: true,
         }),

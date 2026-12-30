@@ -1,7 +1,7 @@
 
 
 .marquee_section {
-    background-color: $dark_gray_color;
+    background-color: rgba(var(--color-primary-rgb), 0.82);
     color: white;
 
     padding: 0;
@@ -19,9 +19,20 @@ marquee {
 
 }
 
+.marquee {
+    overflow: hidden;
+}
+
 .marquee__content {
     display: flex;
-    animation: scroll 30s linear infinite;
+    width: max-content;
+    animation: scroll 60s linear infinite;
+}
+
+.marquee__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
 }
 
 .marquee__content p {
@@ -39,39 +50,11 @@ marquee {
     width: 35px;
 }
 
-@media screen and (max-width:512px) {
-    .marquee__content {
-        animation: scroll_mobile 30s linear infinite;
-    }
-}
-
-// Определение анимации
 @keyframes scroll {
     0% {
         transform: translateX(0);
     }
-    25% {
-        transform: translateX(-25%);
-    }
-    50% {
-        transform: translateX(0);
-    }
-    75% {
-        transform: translateX(-25%);
-    }
-}
-// Определение анимации
-@keyframes scroll_mobile {
-    0% {
-        transform: translateX(0);
-    }
-    25% {
-        transform: translateX(-200%);
-    }
-    50% {
-        transform: translateX(0);
-    }
-    75% {
-        transform: translateX(-200%);
+    100% {
+        transform: translateX(-50%);
     }
 }

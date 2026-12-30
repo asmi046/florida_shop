@@ -8,12 +8,30 @@ use Illuminate\View\Component;
 
 class Merquee extends Component
 {
-    /**
-     * Create a new component instance.
-     */
+    public array $bannerItems = [];
+
     public function __construct()
     {
-        //
+        $emojis = [
+            'Доставка цветов в Курске' => '💐',
+            'Работаем 24/7' => '⏰',
+            'Фото букета до отправки' => '📸',
+            'Гарантия в течение 48 часов' => '🛡️',
+            'Бесплатная доставка' => '🚚',
+            'Доставка ко времени' => '⏱️',
+            'Мы работаем с 1993 года' => '🌸',
+            'Открытка, аквабокс и упаковка' => '🎁',
+            'Система лояльности' => '✨',
+        ];
+
+        $titles = array_unique(array_column((new MainBannerSlider())->slides, 'title'));
+
+        foreach ($titles as $title) {
+            $this->bannerItems[] = [
+                'title' => $title,
+                'emoji' => $emojis[$title] ?? '💐',
+            ];
+        }
     }
 
     /**
