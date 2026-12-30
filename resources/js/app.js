@@ -124,3 +124,17 @@ global_app.directive('phone-mask', {
     }
 })
 global_app.mount("#global_app");
+
+let productListApp = null
+window.mountProductList = (element) => {
+    if (productListApp) {
+        productListApp.unmount()
+        productListApp = null
+    }
+
+    productListApp = createApp({
+        components: { ToBascetBtnPage }
+    })
+    productListApp.use(store)
+    productListApp.mount(element)
+}

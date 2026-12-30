@@ -156,7 +156,10 @@ async function applyFilter(form, url = null) {
         let new_list = tmp.querySelector("#product-list")
         let new_pagination = tmp.querySelector("#product-pagination")
 
-        if (new_list) list.replaceWith(new_list)
+        if (new_list) {
+            list.replaceWith(new_list)
+            if (window.mountProductList) window.mountProductList(new_list)
+        }
         if (new_pagination) {
             let old_pagination = document.getElementById("product-pagination")
             if (old_pagination) old_pagination.replaceWith(new_pagination)
