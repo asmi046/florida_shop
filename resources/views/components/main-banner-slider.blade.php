@@ -13,7 +13,7 @@
                             <h2 class="slide-title">{{ $slide['title'] }}</h2>
                         @endif
                         <p class="slide-subtitle">{{ $slide['subtitle'] }}</p>
-                        <a href="{{ route('catalog') }}" class="slide-button">Заказать букет <span class="slide-button-arrow">→</span></a>
+                        <a href="{{ $slide['url'] ?? route('catalog') }}" class="slide-button">Заказать букет <span class="slide-button-arrow">→</span></a>
                     </div>
                 </div>
             @endforeach

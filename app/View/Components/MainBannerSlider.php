@@ -32,6 +32,7 @@ class MainBannerSlider extends Component
                 'title' => 'Новогодние и Рождественские композиции из цветов',
                 'subtitle' => 'Доставим новогоднюю композицию в любую точку города.',
                 'image' => 'img/slides/bn_0.webp',
+                'url' => '/catalog/novogodnie-buketi-v-kurske',
             ],
             [
                 'title' => 'Работаем 24/7',
