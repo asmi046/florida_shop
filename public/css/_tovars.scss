@@ -143,6 +143,35 @@
     width: 100%;
 }
 
+.main_tovar_slider {
+    .swiper-slide {
+        height: auto;
+        display: flex;
+
+        .tovar_card_new {
+            width: 100%;
+            max-width: none;
+        }
+    }
+}
+
+.main_tovar_slider_wrapper {
+    .swiper-button-disabled {
+        opacity: 0.35;
+        pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+        .btn_left {
+            left: 5px;
+        }
+
+        .btn_right {
+            right: 5px;
+        }
+    }
+}
+
 @media (max-width: 768px) {
     .tovar_card_new {
         width: 48%;

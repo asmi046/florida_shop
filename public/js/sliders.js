@@ -111,3 +111,31 @@ var salsesSlider = new Swiper(".sales_slider", {
             swiper: swiper_thumb,
          },
     });
+
+document.querySelectorAll('.main_tovar_slider').forEach(function (sliderEl) {
+    var isNews = sliderEl.classList.contains('news_slider');
+
+    new Swiper(sliderEl, {
+        slidesPerView: 2,
+        spaceBetween: 10,
+        watchOverflow: true,
+        navigation: {
+            nextEl: isNews ? '.news_slider_next' : '.hits_slider_next',
+            prevEl: isNews ? '.news_slider_prev' : '.hits_slider_prev',
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 3,
+                spaceBetween: 15,
+            },
+            1024: {
+                slidesPerView: 4,
+                spaceBetween: 15,
+            },
+            1440: {
+                slidesPerView: 5,
+                spaceBetween: 10,
+            },
+        },
+    });
+});

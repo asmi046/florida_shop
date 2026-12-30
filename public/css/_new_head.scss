@@ -10,7 +10,8 @@
     }
 
     .logo {
-        width: 50px;
+        height: 40px;
+        width: auto;
     }
 
     .bascet_lnk {
@@ -434,7 +435,7 @@
 
 .main_menu {
     display: flex;
-    margin: auto auto 10px auto;
+    margin: auto auto;
     justify-content: space-between;
     align-items: center;
 

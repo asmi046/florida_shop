@@ -21,10 +21,23 @@
     <section class="sales_hits_section">
         <div class="_wrapper">
             <h2>Новинки</h2>
-            <div class="tovar_wrapper">
-                @foreach ($news as $tovar)
-                    <x-cards.tovar-card :isslide="true" :tovar="$tovar"></x-cards.tovar-card>
-                @endforeach
+            <div class="swiper_obj main_tovar_slider_wrapper">
+                <div class="swiper main_tovar_slider news_slider">
+                    <div class="swiper-wrapper">
+                        @foreach ($news as $tovar)
+                            <div class="swiper-slide">
+                                <x-cards.tovar-card :isslide="true" :tovar="$tovar"></x-cards.tovar-card>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <button type="button" class="btn_all btn_left news_slider_prev" aria-label="Предыдущий товар">
+                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                </button>
+                <button type="button" class="btn_all btn_right news_slider_next" aria-label="Следующий товар">
+                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                </button>
             </div>
         </div>
     </section>
@@ -32,10 +45,23 @@
     <section class="sales_hits_section">
         <div class="_wrapper">
             <h2>Хиты продаж</h2>
-            <div class="tovar_wrapper">
-                @foreach ($hits as $tovar)
-                    <x-cards.tovar-card :isslide="true" :tovar="$tovar"></x-cards.tovar-card>
-                @endforeach
+            <div class="swiper_obj main_tovar_slider_wrapper">
+                <div class="swiper main_tovar_slider hits_slider">
+                    <div class="swiper-wrapper">
+                        @foreach ($hits as $tovar)
+                            <div class="swiper-slide">
+                                <x-cards.tovar-card :isslide="true" :tovar="$tovar"></x-cards.tovar-card>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <button type="button" class="btn_all btn_left hits_slider_prev" aria-label="Предыдущий товар">
+                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                </button>
+                <button type="button" class="btn_all btn_right hits_slider_next" aria-label="Следующий товар">
+                    <svg class="sprite_icon"><use xlink:href="#arrow_green"></use></svg>
+                </button>
             </div>
         </div>
     </section>
